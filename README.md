@@ -1,4 +1,4 @@
-# 🏷️ Part-of-Speech Tagging with a Hidden Markov Model
+﻿# 🏷️ Part-of-Speech Tagging with a Hidden Markov Model
 
 A part-of-speech tagger **built from scratch**: emission and transition probabilities computed by hand, decoded with the **Viterbi algorithm**, then improved with a **rule-based fallback** for words the model has never seen.
 
@@ -46,8 +46,8 @@ The notebook also includes a small **story generator built on a Markov chain** o
 ## How to run
 
 ```bash
-git clone https://github.com/nourhanshaaban233-hub/hmm-pos-tagger.git
-cd hmm-pos-tagger
+git clone https://github.com/nourhanshaaban233-hub/part-of-speech-tagger-hmm-viterbi.git
+cd part-of-speech-tagger-hmm-viterbi
 pip install -r requirements.txt
 jupyter lab notebooks/hmm_pos_tagging_viterbi.ipynb
 ```
