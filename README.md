@@ -1,22 +1,30 @@
-﻿# 🏷️ Part-of-Speech Tagging with a Hidden Markov Model
+# 🏷️ Part-of-Speech Tagging with a Hidden Markov Model
 
-A part-of-speech tagger **built from scratch**: emission and transition probabilities computed by hand, decoded with the **Viterbi algorithm**, then improved with a **rule-based fallback** for words the model has never seen.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
+  <img src="assets/overview-light.svg" width="100%" alt="In the test sentence “There were many pioneer PC contributors”, the first model wrongly calls “PC” and “contributors” verbs. With rules for new words, both are correctly labelled as nouns. 95.3% of 20,366 test words are correct. For new words, the share rises from 19% to 71%.">
+</picture>
 
-![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-Penn%20Treebank-154F5B)
-![Algorithm](https://img.shields.io/badge/Algorithm-HMM%20%2B%20Viterbi-5A48C2)
-![Accuracy](https://img.shields.io/badge/Accuracy-97.1%25-success)
+A computer has to know which words are nouns, verbs or adjectives before it can work with a sentence. This project teaches it that, with the probabilities computed by hand instead of using a ready-made tagger.
 
-*Team project, Faculty of Computers and Data Science, Alexandria University (2023).*
+- **Problem:** The first model had no way to label a word it had never seen, so it called them all verbs. Only 19% of new words were right.
+- **What we did:** Added a short set of spelling rules for new words: for example, a word ending in `-ing` is a verb, and a number is a number.
+- **Result:** 71% of new words are now right, and total mistakes fell by 45%.
+
+**[Open the notebook](notebooks/hmm_pos_tagging_viterbi.ipynb)** · **[See the test script](evaluate_full_test_set.py)** · [Run it yourself](#how-to-run)
+
+*Python, NLTK, NumPy, pandas · Team project, Faculty of Computers and Data Science, Alexandria University (2023)*
 
 ---
 
-## Results
+## Results in detail
 
-| Model | Accuracy on the test sentences |
-|---|---|
-| HMM + Viterbi | 95.2% |
-| **HMM + Viterbi + rule-based tagger for unknown words** | **97.1%** |
+| Model | All test words<br>(20,366) | New words only<br>(1,457) |
+|---|---|---|
+| Probabilities only | 91.5% | 18.7% |
+| **With rules for new words** | **95.3%** | **71.2%** |
+
+The notebook tests a sample of 10 sentences (209 words) and gets 95.2% and 97.1%. The table above uses the same model on all 783 test sentences, so it is the fairer number. Run `evaluate_full_test_set.py` to get it again.
 
 ## How it works
 
@@ -26,7 +34,7 @@ flowchart LR
     A[Penn Treebank sentences<br/>universal tagset, 12 tags] --> B[Train / test split<br/>80 / 20]
     B --> C[Emission matrix<br/>P word given tag]
     B --> D[Transition matrix<br/>P tag given previous tag]
-    C --> E[Viterbi decoding<br/>most likely tag sequence]
+    C --> E[Viterbi-style decoding<br/>best tag, word by word]
     D --> E
     E --> F{Unknown word?}
     F -->|No| G[HMM tag]
@@ -49,12 +57,13 @@ flowchart LR
     class G c6
 ```
 
-1. **Data.** The NLTK Penn Treebank sample (about 3,900 tagged sentences), mapped to the 12-tag universal tagset.
+1. **Data.** The NLTK Penn Treebank sample: 3,914 tagged sentences with 12 word types. 80% is for training and 20% for testing.
 2. **Emission probabilities.** How likely each word is given a tag: `count(word, tag) / count(tag)`.
 3. **Transition probabilities.** How likely a tag is given the previous tag, stored as a 12×12 matrix.
-4. **Viterbi.** For each word, pick the tag that maximises `transition × emission`, step by step through the sentence.
-5. **The weakness.** Words never seen in training have zero emission probability, so the model guesses. Names and rare words are often wrong.
-6. **The fix.** A regex tagger for unseen words: `-ing` / `-ed` / `-es` → VERB, `'s` and plural `-s` → NOUN, numbers → NUM, trace symbols → X, and NOUN as the default. That raised accuracy from **95.2% to 97.1%**.
+4. **Decoding.** For each word, pick the tag with the highest `transition × emission`.
+5. **Rules for new words.** `-ing`, `-ed` and `-es` → verb, `'s` and plural `-s` → noun, numbers → number, trace symbols → X, and everything else → noun.
+
+**A limit to know about.** The decoder keeps only the best tag at each step. This is a simplified form of the Viterbi algorithm, which compares complete paths through the sentence. Adding the full version is the next improvement.
 
 The notebook also includes a small **story generator built on a Markov chain** of words.
 
@@ -64,11 +73,12 @@ The notebook also includes a small **story generator built on a Markov chain** o
 git clone https://github.com/nourhanshaaban233-hub/part-of-speech-tagger-hmm-viterbi.git
 cd part-of-speech-tagger-hmm-viterbi
 pip install -r requirements.txt
+python evaluate_full_test_set.py
 jupyter lab notebooks/hmm_pos_tagging_viterbi.ipynb
 ```
 
-The notebook downloads the `treebank` and `universal_tagset` corpora through NLTK on first run.
+The script and the notebook download the `treebank` and `universal_tagset` data through NLTK on first run.
 
 ---
 
-**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221)
+**Nourhan Aly El-Deweek** · [LinkedIn](https://www.linkedin.com/in/nourhan-aly-el-deweek-09853a221) · [More projects](https://github.com/nourhanshaaban233-hub)
