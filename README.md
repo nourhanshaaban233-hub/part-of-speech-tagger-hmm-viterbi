@@ -1,9 +1,11 @@
 # 🏷️ Part-of-Speech Tagging with a Hidden Markov Model
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="In the test sentence “There were many pioneer PC contributors”, the first model wrongly calls “PC” and “contributors” verbs. With rules for new words, both are correctly labelled as nouns. 95.3% of 20,366 test words are correct. For new words, the share rises from 19% to 71%.">
+  <img src="assets/overview-light.svg" width="480" alt="In the test sentence “There were many pioneer PC contributors”, the first model wrongly calls “PC” and “contributors” verbs. With rules for new words, both are correctly labelled as nouns. 95.3% of 20,366 test words are correct. For new words, the share rises from 19% to 71%.">
 </picture>
+</p>
 
 A computer has to know which words are nouns, verbs or adjectives before it can work with a sentence. This project teaches it that, with the probabilities computed by hand instead of using a ready-made tagger.
 
